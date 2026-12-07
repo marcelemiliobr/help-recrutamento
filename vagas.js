@@ -160,7 +160,7 @@ const vagas = [
   {
     "id": 1,
     "titulo": "Condutor Auto de Linha (Motorista)",
-    "empresa": "HELP RECRUTMANETOS",
+    "empresa": "Help Recrutamento",
     "cidade": "Rondonópolis, MT",
     "regime": "Integral",
     "tipo": "CLT",
