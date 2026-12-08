@@ -12,6 +12,8 @@ Site do **Grupo Help** (Help Recrutamentos · Help Check · Help Serviços) com 
 - `index.html` — site (HTML/CSS/JS)
 - `img/logos/` — logos do grupo e das 3 empresas (preta e branca, fundo transparente)
 - `img/fundadora.jpg`, `img/empresas.jpg`, `img/candidatos.jpg` — fotos das seções
+- `vendor/` — biblioteca supabase-js hospedada no próprio site (sem CDN)
+- `_headers` — cabeçalhos de segurança (CSP etc.) aplicados pelo Cloudflare
 - Favicons na raiz (`favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png`)
 
 ## Publicar

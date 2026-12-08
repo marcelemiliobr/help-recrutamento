@@ -450,7 +450,7 @@ select.form-input{appearance:none;cursor:pointer}
             <div class="form-group" style="grid-column:1/-1"><label class="form-label" for="banco-area-outro">Qual área você deseja trabalhar?*</label><input class="form-input" id="banco-area-outro" type="text" placeholder="Descreva a área ou cargo de interesse" maxlength="80"><span class="field-error-msg">Informe a área desejada.</span></div>
           </div>
           <div class="form-row">
-            <div class="form-group" style="grid-column:1/-1"><label class="form-label" for="banco-linkedin">LinkedIn ou link do currículo</label><input class="form-input" id="banco-linkedin" type="text" placeholder="https://linkedin.com/in/seu-perfil (opcional)" maxlength="200"></div>
+            <div class="form-group" style="grid-column:1/-1"><label class="form-label" for="banco-linkedin">LinkedIn ou link do currículo</label><input class="form-input" id="banco-linkedin" type="text" inputmode="url" placeholder="https://linkedin.com/in/seu-perfil (opcional)" maxlength="200" autocomplete="url"><span class="field-error-msg">Informe um link válido (começando com https://).</span></div>
           </div>
           <div class="form-checkrow"><input type="checkbox" id="bcb1"><label for="bcb1">Disponibilidade de horário (turnos, finais de semana)</label></div>
           <div class="form-checkrow"><input type="checkbox" id="bcb2"><label for="bcb2">Disponibilidade para escala (6x1, 12x36 etc.)</label></div>
@@ -506,7 +506,7 @@ select.form-input{appearance:none;cursor:pointer}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase-js-2.119.2.js"></script>
 <script>
 
 const CONFIG = {
@@ -519,7 +519,7 @@ const CONFIG = {
 const sbClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
 const Security = (() => {
   function generateToken() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
-  function sanitize(str) { if (typeof str !== 'string') return ''; return str.replace(/[<>]/g,'').replace(/["'`;]/g,'').trim().slice(0,500); }
+  function sanitize(str) { if (typeof str !== 'string') return ''; return str.replace(/[<>\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').trim().slice(0,500); }
   const _s = { t: [], key: 'hr_submit_log' };
   function canSubmit() {
     const now = Date.now();
@@ -537,10 +537,12 @@ const Validation = (() => {
   const PHONE_RE = /^\(?\d{2}\)?\s?9?\d{4}[\s\-]?\d{4}$/;
   function isValidEmail(v) { return EMAIL_RE.test(v); }
   function isValidPhone(v) { return PHONE_RE.test(v.replace(/\s/g,'')); }
+  function isValidUrl(v) { if(!v) return true; try { const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v); return (u.protocol==='https:'||u.protocol==='http:') && /\.[a-z]{2,}$/i.test(u.hostname); } catch(_) { return false; } }
+  function normalizeUrl(v) { v=(v||'').trim(); if(!v) return ''; return /^https?:\/\//i.test(v)?v:'https://'+v; }
   function isNotEmpty(v) { return v && v.trim().length > 0; }
   function setFieldState(input, valid, errorEl) { if(!input) return; const g=input.closest('.form-group'); if(!g) return; if(valid){input.classList.remove('field-error');input.classList.add('field-ok');g.classList.remove('has-error');}else{input.classList.add('field-error');input.classList.remove('field-ok');g.classList.add('has-error');if(errorEl)errorEl.style.display='block';} }
   function clearFieldState(input){ if(!input)return; input.classList.remove('field-error','field-ok'); const g=input.closest('.form-group'); if(g)g.classList.remove('has-error'); }
-  return { isValidEmail, isValidPhone, isNotEmpty, setFieldState, clearFieldState };
+  return { isValidEmail, isValidPhone, isValidUrl, normalizeUrl, isNotEmpty, setFieldState, clearFieldState };
 })();
 
 
@@ -595,6 +597,7 @@ function validarBanco(){
   const exok=V.isNotEmpty(exp?exp.value:'');V.setFieldState(exp,exok,exp?exp.nextElementSibling:null);if(!exok)e.push('exp');
   const aok=V.isNotEmpty(area?area.value:'');V.setFieldState(area,aok,area?area.nextElementSibling:null);if(!aok)e.push('area');
   if(area&&area.value==='Outro'){const ao=document.getElementById('banco-area-outro');const aook=V.isNotEmpty(ao?ao.value:'');V.setFieldState(ao,aook,ao?ao.nextElementSibling:null);if(!aook)e.push('area-outro');}
+  const li=document.getElementById('banco-linkedin');const liv=li?li.value.trim():'';const liok=V.isValidUrl(liv);V.setFieldState(li,liok,li?li.nextElementSibling:null);if(!liok)e.push('linkedin');
   if(!lg||!lg.checked){const x=document.getElementById('lgpd-banco-erro');if(x)x.style.display='block';e.push('lgpd');}else{const x=document.getElementById('lgpd-banco-erro');if(x)x.style.display='none';}
   return e;
 }
@@ -624,7 +627,7 @@ async function submitBanco(){
     cnh:S(document.getElementById('banco-cnh').value),
     areaAtuacao:S(document.getElementById('banco-area').value),
     areaOutro:S(document.getElementById('banco-area-outro').value),
-    linkedin:S(document.getElementById('banco-linkedin').value),
+    linkedin:S(Validation.normalizeUrl(document.getElementById('banco-linkedin').value)),
     dispHorario:document.getElementById('bcb1').checked?'Sim':'Não',dispEscala:document.getElementById('bcb2').checked?'Sim':'Não',dispViagem:document.getElementById('bcb3').checked?'Sim':'Não',mudancaCidade:document.getElementById('bcb4').checked?'Sim':'Não',
     consentimentoLGPD:'Sim',dataConsentimento:new Date().toISOString()};
   try{
