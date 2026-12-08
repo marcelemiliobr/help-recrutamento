@@ -189,7 +189,7 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .cta p{color:#bdbdb6}
 .cta .waves{position:absolute;right:-40px;bottom:-30px;width:520px;opacity:.55}
 footer{padding:48px 0 24px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px}
+.foot{display:grid;grid-template-columns:1.5fr .8fr 1.2fr 1fr;gap:36px;padding-bottom:36px}.foot-brand{border-right:1px solid var(--line);padding-right:24px}.foot h4 a{display:inline;margin:0;font-size:13px;font-weight:700;color:var(--ink)}
 .foot .brand img{height:46px}
 .foot h4{font-size:13px;font-weight:700;margin-bottom:14px}
 .foot a{display:block;font-size:13.5px;color:var(--mute);text-decoration:none;margin-bottom:9px}
@@ -217,7 +217,8 @@ footer{padding:48px 0 24px}
   .filters{position:static}
   .empresas .slot{order:-1}
 }
-@media(max-width:620px){
+.empresas .slot{aspect-ratio:1.1}.candidatos .slot{aspect-ratio:1.33}
+@media(max-width:620px){.foot-brand{border-right:0;padding-right:0}
   .cards3,.metodo-grid,.foot{grid-template-columns:1fr}
   .vaga-card{padding:20px}.vaga-top{flex-wrap:wrap}.vaga-footer-right{width:100%}.vaga-footer-right .btn-ver-detalhes,.vaga-footer-right .btn-candidatar{flex:1}.vaga-tempo{width:100%}
   .hero-cta .btn{width:100%}.search{min-width:100%}
@@ -353,7 +354,6 @@ select.form-input{appearance:none;cursor:pointer}
     <nav class="nav-links" id="nav-links" aria-label="Principal">
       <a href="#hero" onclick="fecharMenu()">O Grupo</a>
       <a href="#solucoes" onclick="fecharMenu()">Nossas soluções</a>
-      <a href="#vagas" onclick="fecharMenu()">Vagas</a>
       <a href="#empresas" onclick="fecharMenu()">Para empresas</a>
       <a href="#" class="btn btn-line" onclick="openBancoModal();fecharMenu();return false;">Cadastrar currículo</a>
       <a href="https://wa.me/5566992190442" data-wa="Olá! Vim pelo site do Grupo Help e gostaria de falar com a equipe." target="_blank" rel="noopener" class="btn btn-dark">Fale com o Grupo Help</a>
@@ -364,7 +364,6 @@ select.form-input{appearance:none;cursor:pointer}
 
 <main id="main">
 <section class="hero" id="hero">
-  <svg class="waves" aria-hidden="true"><use href="#waves" width="100%" height="100%"/></svg>
   <div class="wrap hero-grid">
     <div class="rv">
       <div class="eyebrow">Recrutamento <i>•</i> Checagem <i>•</i> Terceirização</div>
@@ -372,13 +371,12 @@ select.form-input{appearance:none;cursor:pointer}
       <p class="lead">Três especialidades para apoiar sua empresa na contratação, na checagem de candidatos e na gestão da mão de obra terceirizada.</p>
       <div class="hero-cta">
         <a href="#solucoes" class="btn btn-dark btn-lg">Encontrar a solução ideal</a>
-        <a href="#vagas" class="link">Ver vagas abertas →</a>
+        <a href="#empresas" class="link">Conheça o Grupo Help →</a>
       </div>
-      <div class="hero-meta"><span class="pulse"></span><span><strong id="hero-count">—</strong> vagas abertas agora · <a href="#" onclick="openBancoModal();return false;" style="font-weight:600">cadastre seu currículo</a></span></div>
     </div>
     <div class="hero-photo rv">
       <img src="img/fundadora.jpg" alt="Loren Amorim, fundadora e CEO do Grupo Help" fetchpriority="high">
-      <div class="hero-tag"><small>Loren Amorim · CEO</small>Um grupo. Três especialidades.</div>
+      <div class="hero-tag">Um grupo. Três especialidades.</div>
     </div>
   </div>
 </section>
@@ -391,7 +389,7 @@ select.form-input{appearance:none;cursor:pointer}
         <img class="logo" src="img/logos/logo-recrutamentos-black.png" alt="Help Recrutamentos">
         <h3>Talentos para o seu negócio.</h3>
         <p>Recrutamento e seleção com atenção ao perfil da vaga e às necessidades da sua empresa.</p>
-        <a class="link" href="#vagas">Conheça a Help Recrutamentos →</a></article>
+        <a class="link" data-wa="Olá! Vim pelo site do Grupo Help e quero saber mais sobre a Help Recrutamentos (recrutamento e seleção)." href="https://wa.me/5566992190442" target="_blank" rel="noopener">Conheça a Help Recrutamentos →</a></article>
       <article class="sol rv"><svg class="waves" aria-hidden="true"><use href="#waves" width="100%" height="100%"/></svg>
         <img class="logo" src="img/logos/logo-check-black.png" alt="Help Check">
         <h3>Mais informação para decidir.</h3>
@@ -406,40 +404,7 @@ select.form-input{appearance:none;cursor:pointer}
   </div>
 </section>
 
-<section class="vagas" id="vagas">
-  <div class="wrap">
-    <div class="vagas-top rv">
-      <div><span class="bar"></span><h2>Vagas abertas</h2><p class="lead" style="margin-top:10px">Help Recrutamentos · clique no card para ver os detalhes e se candidatar.</p></div>
-      <div class="search"><input type="search" placeholder="Cargo, empresa ou cidade" id="search-input" oninput="filtrarVagas()" autocomplete="off" aria-label="Buscar vagas"><button onclick="filtrarVagas()">Buscar</button></div>
-    </div>
-    <div class="vagas-layout">
-      <aside class="filters" aria-label="Filtros">
-        <div class="filter-title">Filtros</div>
-        <div class="filter-group"><div class="filter-group-label">Categoria</div><div id="chips-cat"></div></div>
-        <div class="filter-group"><div class="filter-group-label">Localidade</div><select class="filter-select" onchange="filtrarVagas()" id="filtro-cidade" aria-label="Cidade"><option value="">Todas as cidades</option></select></div>
-        <div class="filter-group"><div class="filter-group-label">Tipo de contrato</div><div id="chips-tipo"></div></div>
-      </aside>
-      <div>
-        <div class="vagas-count"><strong id="count-vagas">0</strong> vagas encontradas</div>
-        <div class="vagas-list" id="vagas-list"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="metodologia" id="metodologia">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="bar"></span><h2>Seleção que vai além do currículo.</h2><p>Como a Help Recrutamentos escolhe o profissional certo para a sua empresa.</p></div>
-    <div class="metodo-grid">
-      <div class="metodo rv"><b>01</b><h3>Employer branding</h3><p>Posicionamos sua empresa como marca empregadora, atraindo talentos que já se identificam com a cultura.</p></div>
-      <div class="metodo rv"><b>02</b><h3>Testes comportamentais</h3><p>Avaliamos perfil DISC, fit cultural e competências antes de apresentar cada candidato.</p></div>
-      <div class="metodo rv"><b>03</b><h3>Entrevista estruturada</h3><p>Perguntas padronizadas por competência, para uma avaliação objetiva e decisões mais seguras.</p></div>
-      <div class="metodo rv"><b>04</b><h3>Dinâmicas e cases</h3><p>Simulamos situações reais do cargo para ver o profissional em ação, não só no papel.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="empresas" id="empresas" style="background:var(--soft)">
+<section class="empresas" id="empresas">
   <div class="wrap empresas-grid">
     <figure class="slot rv"><div class="slot-fallback"><svg class="waves" aria-hidden="true"><use href="#waves" width="100%" height="100%"/></svg><img src="img/logos/logo-grupo-white.png" alt=""></div><img src="img/empresas.jpg" alt="Equipe de operação atendida pelo Grupo Help" loading="lazy" onerror="this.remove()"></figure>
     <div class="rv">
@@ -448,26 +413,6 @@ select.form-input{appearance:none;cursor:pointer}
       <p class="lead">Entendemos sua necessidade e conectamos sua empresa à solução adequada.</p>
       <ul class="checks"><li>Atendimento próximo</li><li>Soluções para diferentes operações</li><li>Foco nas necessidades do seu negócio</li></ul>
       <a class="btn btn-dark btn-lg" data-wa="Olá! Vim pelo site do Grupo Help e quero conversar sobre a minha empresa." href="https://wa.me/5566992190442" target="_blank" rel="noopener">Conversar sobre minha empresa</a>
-    </div>
-  </div>
-</section>
-
-<section class="stats" aria-label="Números do Grupo Help">
-  <div class="wrap"><div class="stats-grid">
-    <div class="stat rv"><b>+3.000</b><span>Profissionais contratados</span></div>
-    <div class="stat rv"><b>15</b><span>Dias úteis em média para fechar uma vaga</span></div>
-    <div class="stat rv"><b>+52</b><span>Empresas parceiras</span></div>
-    <div class="stat rv"><b>+83</b><span>Cidades atendidas no Brasil</span></div>
-  </div></div>
-</section>
-
-<section class="parceiras" aria-label="Parceiras">
-  <div class="wrap"><span class="eyebrow">Empresas que contratam com a Help</span>
-    <div class="logos">
-      <div><img src="img/parceiros/rumo.png" alt="Rumo Logística" loading="lazy"></div>
-      <div><img src="img/parceiros/bravo.png" alt="Bravo Serviços Logísticos" loading="lazy"></div>
-      <div><img src="img/parceiros/gtl.png" alt="GTL Transportes" loading="lazy"></div>
-      <div><img src="img/parceiros/hyundai.png" alt="Hyundai" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -497,12 +442,12 @@ select.form-input{appearance:none;cursor:pointer}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><a href="#hero" class="brand" style="margin:0 0 14px"><img src="img/logos/logo-grupo-black.png" alt="Grupo Help"><span>Pessoas que impulsionam seu negócio.</span></a></div>
-      <div><h4>O Grupo</h4><a href="#hero">Início</a><a href="#empresas">Para empresas</a><a href="https://instagram.com/helprecrutamentos" target="_blank" rel="noopener">@helprecrutamentos</a></div>
-      <div><h4>Nossas soluções</h4><a href="#vagas">Help Recrutamentos</a><a href="#solucoes">Help Check</a><a href="#solucoes">Help Serviços</a></div>
-      <div><h4>Para candidatos</h4><a href="#" onclick="openBancoModal();return false;">Cadastrar currículo</a><a href="#vagas">Vagas abertas</a><a href="https://wa.me/5566992190442" data-wa="Olá! Vim pelo site do Grupo Help." target="_blank" rel="noopener">WhatsApp: (66) 99219-0442</a></div>
+      <div class="foot-brand"><a href="#hero" class="brand" aria-label="Grupo Help — início"><img src="img/logos/logo-grupo-black.png" alt="Grupo Help"><span>Pessoas que impulsionam seu negócio.</span></a></div>
+      <div><h4><a href="#hero">O Grupo</a></h4></div>
+      <div><h4>Nossas soluções</h4><a href="#solucoes">Help Recrutamentos</a><a href="#solucoes">Help Check</a><a href="#solucoes">Help Serviços</a></div>
+      <div><h4>Para candidatos</h4><a href="#" onclick="openBancoModal();return false;">Cadastrar currículo</a></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="ano">2026</span> Grupo Help. Todos os direitos reservados.</span><span><a href="#" onclick="openPrivacidadeModal();return false;">Política de Privacidade</a> · <a href="#" onclick="openPrivacidadeModal();return false;">LGPD (Lei 13.709/2018)</a></span></div>
+    <div class="foot-bottom"><span><a href="#" onclick="openPrivacidadeModal();return false;">Privacidade</a></span><span>© <span id="ano">2026</span> Grupo Help. Todos os direitos reservados.</span></div>
   </div>
 </footer>
 
